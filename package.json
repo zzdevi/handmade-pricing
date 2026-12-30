@@ -1,0 +1,24 @@
+{
+  "name": "handmade-pricing",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Free handmade pricing calculator and Etsy fee calculator that runs in the browser",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^6.0.2",
+    "@fontsource/outfit": "^6.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

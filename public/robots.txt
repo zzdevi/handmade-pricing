@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zzdevi.ru/handmade-pricing/sitemap.xml

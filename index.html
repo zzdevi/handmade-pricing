@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Handmade Pricing Calculator — Etsy Price Calculator (Free)</title>
+    <meta
+      name="description"
+      content="Free handmade pricing calculator and Etsy fee calculator. Add materials, labor, overhead, packaging, shipping, and Etsy fees to get wholesale, retail, break-even, and target-margin prices. No sign-up."
+    />
+    <meta name="robots" content="index,follow" />
+    <link rel="canonical" href="https://zzdevi.ru/handmade-pricing/" />
+    <meta property="og:url" content="https://zzdevi.ru/handmade-pricing/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Handmade Pricing Calculator — Etsy Price Calculator (Free)" />
+    <meta
+      property="og:description"
+      content="Calculate handmade item cost, Etsy fees, wholesale and retail prices, break-even point, and net profit in your browser. Free, no sign-up."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Handmade Pricing Calculator — Etsy Price Calculator (Free)" />
+    <meta
+      name="twitter:description"
+      content="Free browser-based handmade pricing and Etsy fee calculator with local autosave, CSV/JSON export, and print summary."
+    />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Handmade Pricing Calculator",
+        "url": "https://zzdevi.ru/handmade-pricing/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free handmade pricing calculator and Etsy fee calculator that runs in the browser with no sign-up."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this handmade pricing calculator free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It runs completely in your browser with no account, no subscription, and no limits on saved products."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the Etsy fees up to date?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Etsy US defaults are $0.20 listing fee, 6.5% transaction fee on item plus shipping, 3% + $0.25 Etsy Payments processing, and optional 15% or 12% Offsite Ads (last checked Dec 31, 2026). Every field is editable for other countries or marketplaces."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I include shipping in my Etsy fee calculation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Etsy charges its 6.5% transaction fee and payment processing percentage on the total order amount, including shipping charged to the buyer. This calculator includes that automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What profit margin should handmade sellers aim for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many craft businesses target 30% to 50% net profit margin after paying themselves an hourly wage and covering all marketplace fees, so they have room for discounts, wholesale orders, and growth."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is my product list saved?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only in your browser using localStorage. Use Export JSON for a full backup or Export CSV to open your prices in Excel or Google Sheets."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div class="landing-copy no-print">
+      <section class="howto">
+        <h2 data-i18n="howToTitle">How to price your handmade items</h2>
+        <ol>
+          <li data-i18n="howTo1">List every material with its pack price, pack size, and the exact amount used per item.</li>
+          <li data-i18n="howTo2">Add your making time in minutes, your fair hourly wage, plus overhead, packaging, and shipping.</li>
+          <li data-i18n="howTo3">Pick Etsy (US defaults) or Custom fees, adjust any number for your country, and toggle Offsite Ads if needed.</li>
+          <li data-i18n="howTo4">Compare your wholesale, retail, break-even, and target-margin prices, then export CSV/JSON or print a one-page costing sheet.</li>
+        </ol>
+      </section>
+
+      <section class="formulas">
+        <h2 data-i18n="formulasTitle">Pricing formulas explained</h2>
+        <div class="formula-grid">
+          <div class="formula-item">
+            <h3 data-i18n="formula1Name">Item Cost (COGS)</h3>
+            <p data-i18n="formula1Body">Materials + (Labor Minutes ÷ 60 × Hourly Rate) + Overhead + Packaging.</p>
+          </div>
+          <div class="formula-item">
+            <h3 data-i18n="formula2Name">Wholesale &amp; Retail (Keystone)</h3>
+            <p data-i18n="formula2Body">Wholesale = Item Cost × Multiplier (default 2×). Retail = Wholesale × 2 (4× item cost).</p>
+          </div>
+          <div class="formula-item">
+            <h3 data-i18n="formula3Name">Break-Even Price</h3>
+            <p data-i18n="formula3Body">(Total Cost + Fixed Fees) ÷ (1 − Total Fee %) − Shipping Charged. Below this price, you lose money on every order.</p>
+          </div>
+          <div class="formula-item">
+            <h3 data-i18n="formula4Name">Target Margin Price</h3>
+            <p data-i18n="formula4Body">(Total Cost + Fixed Fees) ÷ (1 − Total Fee % − Target Margin %) − Shipping Charged. Ensures you keep your target % after all marketplace fees.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq">
+        <h2 data-i18n="faqTitle">Handmade pricing FAQ</h2>
+        <article>
+          <h3 data-i18n="faq1q">Is this handmade pricing calculator free?</h3>
+          <p data-i18n="faq1a">Yes. It runs completely in your browser with no account, no subscription, and no limits on saved products.</p>
+        </article>
+        <article>
+          <h3 data-i18n="faq2q">Are the Etsy fees up to date?</h3>
+          <p data-i18n="faq2a">Etsy US defaults are $0.20 listing fee, 6.5% transaction fee on item + shipping, 3% + $0.25 Etsy Payments processing, and optional 15% or 12% Offsite Ads (last checked Dec 31, 2026). Every field is editable for other countries or marketplaces.</p>
+        </article>
+        <article>
+          <h3 data-i18n="faq3q">Should I include shipping in my Etsy fee calculation?</h3>
+          <p data-i18n="faq3a">Yes. Etsy charges its 6.5% transaction fee and payment processing percentage on the total order amount, including shipping charged to the buyer. This calculator includes that automatically.</p>
+        </article>
+        <article>
+          <h3 data-i18n="faq4q">What profit margin should handmade sellers aim for?</h3>
+          <p data-i18n="faq4a">Many craft businesses target 30%–50% net profit margin after paying themselves an hourly wage and covering all marketplace fees, so they have room for discounts, wholesale orders, and growth.</p>
+        </article>
+        <article>
+          <h3 data-i18n="faq5q">Where is my product list saved?</h3>
+          <p data-i18n="faq5a">Only in your browser using localStorage. Use Export JSON for a full backup or Export CSV to open your prices in Excel or Google Sheets.</p>
+        </article>
+      </section>
+    </div>
+
+    <footer class="site-footer no-print">
+      <span>© 2026 zzdevi.ru</span>
+      <nav class="footer-links">
+        <a href="https://zzdevi.ru/" data-i18n="footerHome">All tools on zzdevi.ru</a>
+        <a href="https://zzdevi.ru/wedding-seating/" data-i18n="footerWedding">Wedding Seating Planner</a>
+      </nav>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
