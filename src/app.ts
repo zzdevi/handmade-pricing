@@ -506,7 +506,7 @@ function renderPrintSheet(
 ): string {
   return `
     <div class="print-sheet">
-      <h1>${escapeHtml(product.name || t(locale, 'printSheetTitle'))}</h1>
+      <h2 class="print-title">${escapeHtml(product.name || t(locale, 'printSheetTitle'))}</h2>
       <p class="print-meta">${escapeHtml(t(locale, 'printSheetTitle'))}${product.notes ? ' · ' + escapeHtml(product.notes) : ''}</p>
       <div class="print-grid">
         <div class="print-kpi"><span>${escapeHtml(t(locale, 'totalCostLabel'))}</span><strong>${escapeHtml(formatMoney(summary.totalCost, currency))}</strong></div>

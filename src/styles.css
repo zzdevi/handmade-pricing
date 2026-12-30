@@ -522,7 +522,7 @@ table.profit-table {
     padding: 0;
     font-size: 11pt;
   }
-  .print-sheet h1 {
+  .print-sheet .print-title {
     font-family: var(--display);
     font-size: 18pt;
     margin: 0 0 4px;
