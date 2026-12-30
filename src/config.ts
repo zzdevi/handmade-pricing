@@ -1,8 +1,8 @@
 /**
  * Monetization and site links. Leave a URL empty to hide that button.
- * TODO: Replace DONATE_URL with a dedicated Handmade Pricing Calculator tip / Pro product once created on Gumroad.
+ * Dedicated Gumroad tip product for this tool.
  */
-export const DONATE_URL = 'https://vadimverse48.gumroad.com/l/wedding-seating-tip';
+export const DONATE_URL = 'https://vadimverse48.gumroad.com/l/handmade-pricing-tip';
 export const PRO_PACK_URL = '';
 
 export const CANONICAL_URL = 'https://zzdevi.ru/handmade-pricing/';
