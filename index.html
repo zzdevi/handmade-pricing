@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-locale="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,6 +12,7 @@
     <link rel="canonical" href="https://zzdevi.ru/handmade-pricing/" />
     <meta property="og:url" content="https://zzdevi.ru/handmade-pricing/" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Handmade Pricing Calculator — Etsy Price Calculator (Free)" />
     <meta
       property="og:description"
@@ -36,57 +37,27 @@
         "description": "Free handmade pricing calculator and Etsy fee calculator that runs in the browser with no sign-up."
       }
     </script>
+    <!-- The build fills the questions from src/locales and adds hreflang links. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is this handmade pricing calculator free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. It runs completely in your browser with no account, no subscription, and no limits on saved products."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are the Etsy fees up to date?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Etsy US defaults are $0.20 listing fee, 6.5% transaction fee on item plus shipping, 3% + $0.25 Etsy Payments processing, and optional 15% or 12% Offsite Ads (last checked Dec 31, 2026). Every field is editable for other countries or marketplaces."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Should I include shipping in my Etsy fee calculation?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Etsy charges its 6.5% transaction fee and payment processing percentage on the total order amount, including shipping charged to the buyer. This calculator includes that automatically."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What profit margin should handmade sellers aim for?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Many craft businesses target 30% to 50% net profit margin after paying themselves an hourly wage and covering all marketplace fees, so they have room for discounts, wholesale orders, and growth."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Where is my product list saved?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Only in your browser using localStorage. Use Export JSON for a full backup or Export CSV to open your prices in Excel or Google Sheets."
-            }
-          }
-        ]
+        "mainEntity": []
       }
     </script>
   </head>
   <body>
     <div id="app">
+      <header class="topbar no-print">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <strong data-i18n="appName">Handmade Pricing Calculator</strong>
+            <p data-i18n="privacy">No sign-up. Your product costs stay in this browser.</p>
+          </div>
+        </div>
+        <div class="topbar-actions"><!--language-switcher--></div>
+      </header>
       <section class="hero">
         <h1>Handmade Pricing Calculator</h1>
         <p class="lede">Calculate your real handmade item cost, Etsy fees, wholesale &amp; retail prices, and net profit in seconds.</p>

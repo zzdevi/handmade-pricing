@@ -1,4 +1,5 @@
 import { ETSY_DEFAULT_FEES } from './config';
+import { t } from './i18n';
 import type { AppState, Locale, ProductItem } from './types';
 
 export function makeId(prefix: string): string {
@@ -11,12 +12,12 @@ export function makeId(prefix: string): string {
 export function createBlankProduct(locale: Locale): ProductItem {
   return {
     id: makeId('prod'),
-    name: locale === 'ru' ? 'Новое изделие' : 'New handmade item',
+    name: t(locale, 'newItemName'),
     notes: '',
     materials: [
       {
         id: makeId('mat'),
-        name: locale === 'ru' ? 'Основной материал' : 'Main material',
+        name: t(locale, 'mainMaterial'),
         packPrice: 0,
         packQty: 1,
         qtyUsed: 1,
@@ -36,17 +37,18 @@ export function createBlankProduct(locale: Locale): ProductItem {
 }
 
 export function createSampleProducts(locale: Locale): ProductItem[] {
-  if (locale === 'ru') {
+  // English keeps imperial sizes, every other language is metric.
+  if (locale !== 'en') {
     return [
       {
         id: 'sample-candle',
-        name: 'Соевая свеча 200 мл',
-        notes: 'Аромат кедра и бергамота, стеклянная банка с крышкой',
+        name: t(locale, 'sampleCandle'),
+        notes: t(locale, 'sampleCandleNotes'),
         materials: [
-          { id: 'm1', name: 'Соевый воск (упаковка 1 кг)', packPrice: 18, packQty: 1000, qtyUsed: 180 },
-          { id: 'm2', name: 'Аромамасло (100 мл)', packPrice: 22, packQty: 100, qtyUsed: 16 },
-          { id: 'm3', name: 'Банка с крышкой (12 шт)', packPrice: 24, packQty: 12, qtyUsed: 1 },
-          { id: 'm4', name: 'Фитиль и этикетка (50 шт)', packPrice: 15, packQty: 50, qtyUsed: 1 },
+          { id: 'm1', name: t(locale, 'sampleWax'), packPrice: 18, packQty: 1000, qtyUsed: 180 },
+          { id: 'm2', name: t(locale, 'sampleOil'), packPrice: 22, packQty: 100, qtyUsed: 16 },
+          { id: 'm3', name: t(locale, 'sampleJar'), packPrice: 24, packQty: 12, qtyUsed: 1 },
+          { id: 'm4', name: t(locale, 'sampleWick'), packPrice: 15, packQty: 50, qtyUsed: 1 },
         ],
         laborMinutes: 20,
         hourlyRate: 20,
@@ -61,11 +63,11 @@ export function createSampleProducts(locale: Locale): ProductItem[] {
       },
       {
         id: 'sample-mug',
-        name: 'Керамическая кружка ручной работы',
-        notes: 'Глазурь, двойной обжиг, 320 мл',
+        name: t(locale, 'sampleMug'),
+        notes: t(locale, 'sampleMugNotes'),
         materials: [
-          { id: 'm5', name: 'Глина (10 кг)', packPrice: 25, packQty: 10000, qtyUsed: 450 },
-          { id: 'm6', name: 'Глазурь (1 л)', packPrice: 28, packQty: 1000, qtyUsed: 60 },
+          { id: 'm5', name: t(locale, 'sampleClay'), packPrice: 25, packQty: 10000, qtyUsed: 450 },
+          { id: 'm6', name: t(locale, 'sampleGlaze'), packPrice: 28, packQty: 1000, qtyUsed: 60 },
         ],
         laborMinutes: 45,
         hourlyRate: 24,

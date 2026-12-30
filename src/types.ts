@@ -1,4 +1,6 @@
-export type Locale = 'en' | 'ru';
+import type { Locale } from './languages';
+
+export type { Locale };
 export type CurrencyCode = 'USD' | 'EUR' | 'GBP' | 'RUB' | 'VND';
 export type MarketplacePreset = 'etsy' | 'custom';
 export type OffsiteAdsMode = 'off' | '15' | '12';

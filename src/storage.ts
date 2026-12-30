@@ -1,4 +1,5 @@
 import { ETSY_DEFAULT_FEES } from './config';
+import { isLocale } from './languages';
 import { calculatePricing, parseNumber, roundMoney } from './pricing';
 import { makeId } from './sample';
 import type { AppState, CurrencyCode, FeeSettings, MaterialItem, OffsiteAdsMode, ProductItem } from './types';
@@ -103,7 +104,7 @@ export function exportProductsCsv(products: ProductItem[]): string {
   return [header, ...lines].join('\n');
 }
 
-export function importProductsCsv(raw: string): ProductItem[] {
+export function importProductsCsv(raw: string, materialName = 'Materials'): ProductItem[] {
   const cleaned = raw.replace(/^\ufeff/, '').trim();
   if (!cleaned) return [];
   const delimiter = detectDelimiter(cleaned);
@@ -152,7 +153,7 @@ export function importProductsCsv(raw: string): ProductItem[] {
       materials: [
         {
           id: makeId('mat'),
-          name: 'Materials (imported)',
+          name: materialName,
           packPrice: matCost,
           packQty: 1,
           qtyUsed: 1,
@@ -229,7 +230,7 @@ function isAppState(value: unknown): value is AppState {
   const s = value as Partial<AppState>;
   return (
     s.version === 1 &&
-    (s.locale === 'en' || s.locale === 'ru') &&
+    isLocale(s.locale) &&
     typeof s.currency === 'string' &&
     VALID_CURRENCIES.includes(s.currency as CurrencyCode) &&
     typeof s.activeProductId === 'string' &&

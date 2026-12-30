@@ -4,7 +4,9 @@ import {
   ETSY_FEES_LAST_CHECKED,
   PRO_PACK_URL,
 } from './config';
+import { escapeHtml } from './html';
 import { t, type MessageKey } from './i18n';
+import { pageLocale } from './languages';
 import {
   calculatePricing,
   formatInputNumber,
@@ -22,6 +24,7 @@ import {
   saveState,
   serializeState,
 } from './storage';
+import { bindLanguageSwitcher, languageSwitcher } from './switcher';
 import type {
   AppState,
   CurrencyCode,
@@ -32,12 +35,27 @@ import type {
   ProductItem,
 } from './types';
 
-let state: AppState = loadState() ?? createInitialState('en');
+let state: AppState;
 let status: { key: MessageKey; vars?: Record<string, string | number> } | null = null;
 const undoStack: AppState[] = [];
 
+function openSaved(): void {
+  const locale = pageLocale();
+  const saved = loadState();
+  state = saved ? { ...saved, locale } : createInitialState(locale);
+}
+
 export function startApp(root: HTMLElement): void {
+  openSaved();
   render(root);
+  bindLanguageSwitcher();
+  // Going back from another language restores this page with an old product list in memory.
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    undoStack.length = 0;
+    openSaved();
+    render(root);
+  });
 }
 
 function activeProduct(): ProductItem {
@@ -95,7 +113,7 @@ function refreshCalculatedOutputs(root: HTMLElement): void {
   if (pill) {
     const nameEl = pill.querySelector('span');
     const priceEl = pill.querySelector('small');
-    if (nameEl) nameEl.textContent = product.name || (locale === 'ru' ? 'Без названия' : 'Untitled');
+    if (nameEl) nameEl.textContent = product.name || t(locale, 'untitled');
     if (priceEl) priceEl.textContent = formatMoney(summary.retailPrice, currency);
   }
 
@@ -112,9 +130,7 @@ function render(root: HTMLElement): void {
   const product = activeProduct();
   const summary = calculatePricing(product);
 
-  document.documentElement.lang = locale;
   document.title = t(locale, 'pageTitle');
-  applyStaticCopy(locale);
 
   root.innerHTML = `
     <header class="topbar no-print">
@@ -134,13 +150,7 @@ function render(root: HTMLElement): void {
               .join('')}
           </select>
         </label>
-        <label class="ctrl-inline">
-          <span>${escapeHtml(t(locale, 'language'))}</span>
-          <select data-action="locale" aria-label="${escapeHtml(t(locale, 'language'))}">
-            <option value="en" ${locale === 'en' ? 'selected' : ''}>${escapeHtml(t(locale, 'english'))}</option>
-            <option value="ru" ${locale === 'ru' ? 'selected' : ''}>${escapeHtml(t(locale, 'russian'))}</option>
-          </select>
-        </label>
+        ${languageSwitcher(import.meta.env.BASE_URL, locale, t(locale, 'language'))}
         <button type="button" class="btn ghost" data-action="print">${escapeHtml(t(locale, 'print'))}</button>
       </div>
     </header>
@@ -172,7 +182,7 @@ function render(root: HTMLElement): void {
             const itemSummary = calculatePricing(item);
             const active = item.id === product.id;
             return `<button type="button" class="product-pill ${active ? 'active' : ''}" data-action="select-product" data-product-pill="${escapeHtml(item.id)}" data-id="${escapeHtml(item.id)}">
-              <span>${escapeHtml(item.name || (locale === 'ru' ? 'Без названия' : 'Untitled'))}</span>
+              <span>${escapeHtml(item.name || t(locale, 'untitled'))}</span>
               <small>${escapeHtml(formatMoney(itemSummary.retailPrice, currency))}</small>
             </button>`;
           })
@@ -456,7 +466,7 @@ function renderResultsInner(
       <h2>${escapeHtml(t(locale, 'whyTitle'))}</h2>
       <p>${escapeHtml(
         t(locale, 'whyIntro', {
-          name: product.name || (locale === 'ru' ? 'изделие' : 'item'),
+          name: product.name || t(locale, 'itemFallback'),
           prod: formatMoney(summary.productionCost, currency),
           mat: formatMoney(summary.materialsCost, currency),
           labor: formatMoney(summary.laborCost, currency),
@@ -581,11 +591,6 @@ function renderPrintSheet(
 }
 
 function bind(root: HTMLElement): void {
-  root.querySelector<HTMLSelectElement>('[data-action="locale"]')?.addEventListener('change', (e) => {
-    const locale: Locale = (e.target as HTMLSelectElement).value === 'ru' ? 'ru' : 'en';
-    setState({ ...state, locale }, root, false);
-  });
-
   root.querySelector<HTMLSelectElement>('[data-action="currency"]')?.addEventListener('change', (e) => {
     const currency = (e.target as HTMLSelectElement).value as CurrencyCode;
     setState({ ...state, currency }, root, false);
@@ -610,7 +615,7 @@ function bind(root: HTMLElement): void {
     const copy: ProductItem = {
       ...structuredClone(current),
       id: makeId('prod'),
-      name: current.name + (state.locale === 'ru' ? ' (копия)' : ' (copy)'),
+      name: `${current.name} ${t(state.locale, 'copySuffix')}`,
       materials: current.materials.map((m) => ({ ...m, id: makeId('mat') })),
     };
     status = { key: 'statusDuplicated', vars: { name: current.name } };
@@ -663,7 +668,7 @@ function bind(root: HTMLElement): void {
       const next = parseStateJson(await file.text());
       if (!window.confirm(t(state.locale, 'confirmImportJson'))) return;
       status = { key: 'statusImportedJson' };
-      setState(next, root, true, true);
+      setState({ ...next, locale: state.locale }, root, true, true);
     } catch {
       window.alert(t(state.locale, 'errorInvalidJson'));
     }
@@ -675,7 +680,7 @@ function bind(root: HTMLElement): void {
     input.value = '';
     if (!file) return;
     try {
-      const imported = importProductsCsv(await file.text());
+      const imported = importProductsCsv(await file.text(), t(state.locale, 'materialsTitle'));
       if (imported.length === 0) {
         window.alert(t(state.locale, 'errorInvalidCsv'));
         return;
@@ -804,13 +809,6 @@ function bind(root: HTMLElement): void {
   });
 }
 
-function applyStaticCopy(locale: Locale): void {
-  document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((node) => {
-    const key = node.dataset.i18n as MessageKey | undefined;
-    if (key) node.textContent = t(locale, key);
-  });
-}
-
 function supportLink(url: string, label: string, primary = false): string {
   const href = url.trim();
   if (!href) return '';
@@ -825,13 +823,4 @@ function download(filename: string, content: string, type: string): void {
   link.download = filename;
   link.click();
   URL.revokeObjectURL(url);
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
 }

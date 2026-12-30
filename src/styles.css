@@ -81,6 +81,55 @@ body {
   padding: 6px 10px;
 }
 
+.lang { position: relative; }
+.lang summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.92rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.lang summary::-webkit-details-marker { display: none; }
+.lang ul {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 16px 40px rgba(60, 40, 24, 0.18);
+}
+.lang li a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.lang li a:hover { background: #f6ecdf; }
+.lang li a[aria-current] { background: #f6ecdf; font-weight: 600; }
+.lang summary:focus-visible, .lang a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+@media (max-width: 640px) {
+  .topbar { position: relative; }
+  .lang { position: static; }
+  .lang ul { left: 0; right: 0; }
+}
+
 .hero { padding: 24px 4px 16px; }
 .eyebrow {
   margin: 0 0 6px;

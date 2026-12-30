@@ -10,7 +10,7 @@ Live site: https://zzdevi.ru/handmade-pricing/
 - Labor (minutes × hourly rate), overhead, packaging, and shipping cost vs shipping charged
 - Editable marketplace fee presets: Etsy US defaults ($0.20 listing, 6.5% transaction, 3% + $0.25 Etsy Payments, optional 15% / 12% Offsite Ads; last checked 2026-12-31) and Custom
 - Outputs: item cost (COGS), total outlay, wholesale price, retail price, break-even price, target profit margin price, net profit after fees, and plain-language "why this price" breakdown
-- Multiple saved products with duplicate, delete + undo, JSON/CSV import and export, currency selector (USD/EUR/GBP/RUB/VND), one-page print summary, and English / Russian UI
+- Multiple saved products with duplicate, delete + undo, JSON/CSV import and export, currency selector (USD/EUR/GBP/RUB/VND), one-page print summary, and 12 languages, each with its own page
 
 ## Run locally
 
@@ -24,6 +24,17 @@ npm test
 npm run build
 VITE_BASE_PATH=/handmade-pricing/ npm run build
 ```
+
+## Languages
+
+12 languages: English at the base URL, the others at `/<code>/` (`ru es de fr pt it pl tr zh ja ko`). The page decides the language; saved data is shared between them. Texts are in `src/locales/<code>.json`, and every file needs the same keys as `en.json`.
+
+```bash
+node scripts/sync-locales.mjs <folder with the JSON files>  # copy new translations
+node scripts/localize.ts                                    # rewrite public/sitemap.xml (Node 22.18+)
+```
+
+`npm run build` writes a translated static page for every language, with its own title, canonical, `hreflang` links and structured data. It stops if a language file is missing. Site address, links and sitemap date are in `scripts/site.ts`.
 
 ## License
 

@@ -5,10 +5,6 @@
 export const DONATE_URL = 'https://vadimverse48.gumroad.com/l/handmade-pricing-tip';
 export const PRO_PACK_URL = '';
 
-export const CANONICAL_URL = 'https://zzdevi.ru/handmade-pricing/';
-export const HOME_URL = 'https://zzdevi.ru/';
-export const WEDDING_PLANNER_URL = 'https://zzdevi.ru/wedding-seating/';
-
 /** Etsy US default fees, verified on help.etsy.com on 2026-12-31. */
 export const ETSY_FEES_LAST_CHECKED = '2026-12-31';
 export const ETSY_DEFAULT_FEES = {
