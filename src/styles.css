@@ -223,7 +223,7 @@ label.field {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 0.84rem;
+  font-size: 0.81rem;
   color: var(--muted);
   min-width: 0;
 }
@@ -408,7 +408,7 @@ table.profit-table {
   font-size: 0.84rem;
 }
 .profit-table th, .profit-table td {
-  padding: 8px 6px;
+  padding: 7px 5px;
   text-align: right;
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
