@@ -161,7 +161,7 @@ function render(root: HTMLElement): void {
       <p class="lede">${escapeHtml(t(locale, 'tagline'))}</p>
     </section>
 
-    <section class="card products-bar no-print">
+    <section class="card products-bar no-print" id="tool">
       <div class="products-head">
         <h2>${escapeHtml(t(locale, 'productsTitle'))} (${state.products.length})</h2>
         <div class="toolbar-btns">
