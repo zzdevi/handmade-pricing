@@ -127,7 +127,7 @@
  "confirmImportJson": "Replace your current product list with the imported JSON backup?",
  "confirmDeleteProduct": "Delete \"{name}\"?",
  "printSheetTitle": "Handmade Pricing Summary",
- "metaDescription": "Free handmade pricing calculator and Etsy fee calculator. Add materials, labor, overhead, packaging, shipping, and Etsy fees to get wholesale, retail, break-even, and target-margin prices. No sign-up.",
+ "metaDescription": "Free handmade pricing calculator with Etsy fees. Add materials, labor and shipping to get your wholesale, retail and break-even price. No sign-up.",
  "untitled": "Untitled",
  "copySuffix": "(copy)",
  "itemFallback": "item",
