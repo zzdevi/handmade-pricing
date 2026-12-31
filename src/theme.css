@@ -1,0 +1,60 @@
+/* Look of the page on screen. Printing keeps the plain styles from styles.css. */
+@media screen {
+  html { background: #fff; overflow-x: clip; }
+  body { background: #fff; overflow-x: clip; font-size: 17px; line-height: 1.5; }
+  h1, h2, h3 { font-weight: 800; letter-spacing: -0.028em; line-height: 1.1; text-wrap: balance; }
+  :focus-visible { outline: 3px solid #4a2be0; outline-offset: 2px; }
+  .topbar, .card, .toolbar, .panel, .stage-wrap, .donate, .pro, .howto, .formulas, .faq article { box-shadow: none; border: 0; }
+  .topbar { background: none; border-radius: 0; margin: 0; padding: 14px 0; }
+  .brand strong { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.03em; }
+  .brand p { display: none; }
+  .eyebrow { letter-spacing: 0; text-transform: none; font-size: 1rem; font-weight: 600; margin-bottom: 14px; }
+  .btn, .file-btn { border-radius: 10px; border: 2px solid var(--ink); font-weight: 600; font-size: 1rem; padding: 9px 16px; min-height: 44px; transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease; }
+  .btn:active:not(:disabled), .file-btn:active { transform: scale(0.97); }
+  .btn.sm { padding: 6px 12px; min-height: 40px; font-size: 0.94rem; }
+  input, select, textarea { border-width: 2px; border-color: var(--line); border-radius: 10px; font-size: 1rem; }
+  input:hover, select:hover, textarea:hover { border-color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: 3px solid #4a2be0; outline-offset: 1px; border-color: var(--ink); }
+  .lang summary { border: 2px solid var(--ink); font-size: 0.98rem; }
+  .lang ul { border: 2px solid var(--ink); box-shadow: none; }
+  .landing-copy h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); margin-bottom: 18px; }
+
+  :root { --bg: #fff; --paper: #fff; --ink: #1d1408; --muted: #675a45; --line: #dfd3b8; --accent: #1d1408; --accent-dark: #000; --pine: #0b6e5b; --pine-soft: #dff5ec; --warn: #a3200d; --warn-soft: #ffe3dc; --shadow: none; }
+  #app, .landing-copy, .site-footer { width: auto; max-width: 1400px; padding-left: max(20px, 3vw); padding-right: max(20px, 3vw); }
+  .brand-mark { background: #ffc928; border: 3px solid #1d1408; }
+  .hero { background: #ffc928; box-shadow: 0 0 0 100vmax #ffc928; clip-path: inset(0 -100vmax); padding: 46px 0 124px; }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 5.6rem); font-weight: 800; line-height: 0.99; letter-spacing: -0.045em; max-width: 15ch; }
+  .eyebrow, .lede { color: #1d1408; } .lede { font-size: 1.25rem; margin-top: 20px; }
+  .card { padding: 0; border-radius: 0; }
+  .products-bar { background: #fff; border-radius: 18px; box-shadow: 0 0 0 2px #1d1408; padding: 22px; margin: -84px 0 44px; position: relative; }
+  .card h2, .products-head h2 { font-size: 1.6rem; }
+  .workspace { gap: 56px; } .col-inputs { gap: 44px; }
+  .col-inputs .card + .card { border-top: 2px solid var(--ink); padding-top: 28px; }
+  label.field, .ctrl-inline, .material-cost, .kpi span, .kpi small, .hint, .fees-notice { font-size: 0.95rem; }
+  .btn.primary, .preset-btn.active { background: #1d1408; border-color: #1d1408; color: #fff; font-weight: 700; }
+  .btn:hover:not(:disabled) { background: #ffc928; border-color: #1d1408; color: #1d1408; }
+  .btn.primary:hover:not(:disabled) { background: #000; color: #ffc928; }
+  .btn.danger:hover:not(:disabled) { background: #a3200d; border-color: #a3200d; color: #fff; }
+  .icon-btn { border: 2px solid var(--line); height: 44px; width: 44px; }
+  .product-pill { background: #fff3cd; border: 0; border-radius: 10px; padding: 10px 14px; font-size: 1rem; font-weight: 600; min-height: 44px; }
+  .product-pill.active { background: #1d1408; } .product-pill.active small { color: #ffc928; }
+  .material-row { border: 0; background: #fff8e2; border-radius: 12px; padding: 14px; } .fees-notice { background: #fff3cd; color: var(--ink); }
+  .subtotal-line { border-top: 2px solid var(--line); font-size: 1.05rem; }
+  .col-results { background: #1d1408; color: #fff; border-radius: 18px; padding: 28px; gap: 28px; top: 18px; }
+  .col-results .card { background: none; } .col-results .card + .card { border-top: 2px solid #4b3f2b; padding-top: 24px; }
+  .kpi-grid { gap: 22px 18px; }
+  .kpi, .kpi.highlight, .kpi.accent { background: none; border: 0; padding: 0; border-radius: 0; }
+  .kpi span, .kpi small, .col-results .hint, .col-results .profit-table th { color: #d8ccb2; }
+  .kpi strong { font-size: clamp(1.8rem, 2.6vw, 2.5rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
+  .kpi.highlight strong, .kpi.accent strong { color: #ffc928; }
+  .profit-table { font-size: 0.95rem !important; } .col-results .profit-table th, .col-results .profit-table td { border-color: #4b3f2b; }
+  .col-results .profit-table td.pos { color: #7be3bd; } .col-results .profit-table td.neg { color: #ffa08f; }
+  .col-results .btn { border-color: #fff; background: none; color: #fff; }
+  .donate { background: #fff3cd; } .pro { background: #7c1c3f; color: #fff; } .pro p { color: #ffd3dd; } .pro .btn { border-color: #fff; } .donate, .pro { padding: 28px; border-radius: 18px; } .support { gap: 22px; margin-top: 64px; }
+  .landing-copy { margin-top: 76px; gap: 72px; } .howto, .formulas { padding: 0; } .howto ol { font-size: 1.12rem; gap: 12px; } .howto li::marker { font-weight: 800; }
+  .formula-grid { gap: 28px 44px; } .formula-item { background: none; border: 0; border-top: 2px solid var(--ink); border-radius: 0; padding: 18px 0 0; } .formula-item h3 { font-size: 1.25rem; } .formula-item p { font-size: 1rem; }
+  .faq { gap: 0; } .faq article { border-top: 2px solid var(--ink); border-radius: 0; padding: 22px 0; } .faq h3 { font-size: 1.3rem; } .faq p { font-size: 1.02rem; }
+  .site-footer { border-top: 2px solid var(--ink); font-size: 1rem; margin-top: 64px; }
+  @media (max-width: 960px) { .hero { padding: 26px 0 108px; } .workspace { gap: 40px; } }
+  @media (max-width: 640px) { .col-results { padding: 22px 18px; border-radius: 14px; } .kpi-grid { grid-template-columns: 1fr 1fr; } .kpi strong { font-size: 1.6rem; } }
+}
