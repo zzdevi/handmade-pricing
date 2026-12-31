@@ -137,7 +137,7 @@ function render(root: HTMLElement): void {
       <div class="brand">
         <span class="brand-mark" aria-hidden="true"></span>
         <div>
-          <strong>${escapeHtml(t(locale, 'appName'))}</strong>
+          <a class="brand-home" href="${locale === 'ru' ? '/' : `/${locale}/`}">zzdevi</a>
           <p>${escapeHtml(t(locale, 'privacy'))}</p>
         </div>
       </div>
@@ -155,13 +155,15 @@ function render(root: HTMLElement): void {
       </div>
     </header>
 
+    <main class="tool-page">
     <section class="hero no-print">
       <p class="eyebrow">${escapeHtml(t(locale, 'saved'))}</p>
       <h1>${escapeHtml(t(locale, 'appName'))}</h1>
       <p class="lede">${escapeHtml(t(locale, 'tagline'))}</p>
+      <a class="btn hero-start" href="#tool">${escapeHtml(t(locale, 'appName'))} ↓</a>
     </section>
 
-    <section class="card products-bar no-print" id="tool">
+    <section class="card products-bar no-print" id="tool" tabindex="-1">
       <div class="products-head">
         <h2>${escapeHtml(t(locale, 'productsTitle'))} (${state.products.length})</h2>
         <div class="toolbar-btns">
@@ -191,7 +193,7 @@ function render(root: HTMLElement): void {
       ${status ? `<p class="status" role="status">${escapeHtml(t(locale, status.key, status.vars))}</p>` : ''}
     </section>
 
-    <main class="workspace no-print">
+    <div class="workspace no-print">
       <div class="col-inputs">
         <section class="card">
           <h2>${escapeHtml(t(locale, 'itemDetails'))}</h2>
@@ -341,7 +343,7 @@ function render(root: HTMLElement): void {
       <div class="col-results" data-results-root>
         ${renderResultsInner(product, summary, locale, currency)}
       </div>
-    </main>
+    </div>
 
     <section class="print-only" data-print-root>
       ${renderPrintSheet(product, summary, locale, currency)}
@@ -359,6 +361,7 @@ function render(root: HTMLElement): void {
         ${supportLink(PRO_PACK_URL, t(locale, 'proTitle'))}
       </article>
     </section>
+    </main>
   `;
 
   bind(root);
@@ -440,7 +443,7 @@ function renderResultsInner(
 
     <section class="card">
       <h2>${escapeHtml(t(locale, 'profitTableTitle'))}</h2>
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-label="${escapeHtml(t(locale, 'materialsTitle'))}" tabindex="0">
         <table class="profit-table">
           <thead>
             <tr>
