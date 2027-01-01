@@ -2,7 +2,9 @@
 
 Free handmade pricing calculator and Etsy fee calculator that runs in the browser. No account, no backend — your products stay in `localStorage`.
 
-Live site: https://zzdevi.ru/handmade-pricing/
+**[Open the calculator](https://zzdevi.ru/handmade-pricing/)**
+
+![Handmade pricing calculator](https://zzdevi.ru/handmade-pricing/og.png)
 
 ## Features
 
@@ -35,6 +37,13 @@ node scripts/localize.ts                                    # rewrite public/sit
 ```
 
 `npm run build` writes a translated static page for every language, with its own title, canonical, `hreflang` links and structured data. It stops if a language file is missing. Site address, links and sitemap date are in `scripts/site.ts`.
+
+## After you set the price
+
+- [1099-K calculator](https://zzdevi.ru/1099-k-calculator/): from the gross figure to your profit, for US sellers (free)
+- [Sales and profit tracker](https://zzdevi.ru/reseller-profit-tracker/en/): fees, returns and yearly profit in a spreadsheet (paid)
+
+The calculator is free and does not need either of them.
 
 ## License
 

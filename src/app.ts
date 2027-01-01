@@ -2,7 +2,7 @@ import {
   DONATE_URL,
   ETSY_DEFAULT_FEES,
   ETSY_FEES_LAST_CHECKED,
-  PRO_PACK_URL,
+  SALES_TRACKER_URL,
 } from './config';
 import { escapeHtml } from './html';
 import { t, type MessageKey } from './i18n';
@@ -160,7 +160,7 @@ function render(root: HTMLElement): void {
       <p class="eyebrow">${escapeHtml(t(locale, 'saved'))}</p>
       <h1>${escapeHtml(t(locale, 'appName'))}</h1>
       <p class="lede">${escapeHtml(t(locale, 'tagline'))}</p>
-      <a class="btn hero-start" href="#tool">${escapeHtml(t(locale, 'appName'))} ↓</a>
+      <a class="btn hero-start" href="#tool">${escapeHtml(t(locale, 'heroStart'))}</a>
     </section>
 
     <section class="card products-bar no-print" id="tool" tabindex="-1">
@@ -358,7 +358,7 @@ function render(root: HTMLElement): void {
       <article class="pro">
         <h2>${escapeHtml(t(locale, 'proTitle'))}</h2>
         <p>${escapeHtml(t(locale, 'proBody'))}</p>
-        ${supportLink(PRO_PACK_URL, t(locale, 'proTitle'))}
+        ${supportLink(SALES_TRACKER_URL + (locale === 'ru' ? '' : `${locale}/`), t(locale, 'proCta'))}
       </article>
     </section>
     </main>

@@ -1,5 +1,6 @@
 {
  "appName": "El Yapımı Ürün Fiyat Hesaplama",
+ "heroStart": "Fiyatımı hesapla",
  "pageTitle": "El Yapımı Ürün Fiyat Hesaplama ve Etsy Komisyon Hesaplama",
  "privacy": "Kayıt gerekmez. Ürün maliyetlerin bu tarayıcıda kalır.",
  "saved": "Bu cihaza otomatik kaydedildi",
@@ -87,8 +88,9 @@
  "donateTitle": "Bu araç ücretsiz kalsın",
  "donateBody": "Hesap yok, aylık abonelik yok, ödeme duvarı yok. Ürünlerini gönül rahatlığıyla fiyatlandırmana yardımcı olduysa küçük bir bahşiş onu ücretsiz ve reklamsız tutar.",
  "donateTip": "Destek ol / Bahşiş",
- "proTitle": "Pro fiyatlandırma paketi – yakında",
- "proBody": "Parti maliyet tabloları, çok para birimli tedarikçi şablonları ve el sanatları fuarları için fiyat etiketleri, isteğe bağlı ve tek seferlik bir ek paket olarak planlanıyor. Temel hesaplama aracı ücretsiz kalacak.",
+ "proTitle": "Her satıştan elinde ne kaldığını gör",
+ "proBody": "Fiyatın hazır. Şimdi sattıklarını kaydet. Bu tablo Etsy, eBay ve diğer platformlardaki komisyonları, kargoyu ve iadeleri hesaba katar, yıllık gerçek kârını gösterir. Excel ve Google E-Tablolar için ücretli, İngilizce bir dosyadır.",
+ "proCta": "Satış tablosunu gör",
  "howToTitle": "El yapımı ürün fiyatı nasıl belirlenir?",
  "howTo1": "Her malzemeyi paket fiyatı, paket miktarı ve ürün başına kullanılan tam miktarla yaz.",
  "howTo2": "Yapım süresini dakika olarak, emeğinin karşılığı olan saatlik ücreti, genel giderleri, ambalajı ve kargoyu ekle.",

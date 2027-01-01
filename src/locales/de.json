@@ -1,5 +1,6 @@
 {
  "appName": "Preisrechner für Handgemachtes",
+ "heroStart": "Preis berechnen",
  "pageTitle": "Preiskalkulation Handmade & Etsy-Gebührenrechner (kostenlos)",
  "privacy": "Ohne Anmeldung. Deine Produktkosten bleiben in diesem Browser.",
  "saved": "Automatisch lokal gespeichert",
@@ -87,8 +88,9 @@
  "donateTitle": "Hilf mit, den Rechner kostenlos zu halten",
  "donateBody": "Kein Konto, kein Monatsabo, keine Bezahlschranke. Wenn er dir bei deinen Preisen geholfen hat, hält ein kleines Trinkgeld ihn kostenlos und werbefrei.",
  "donateTip": "Unterstützen",
- "proTitle": "Pro-Paket für die Preiskalkulation: kommt bald",
- "proBody": "Geplant sind Kalkulationsblätter für Chargen, Lieferantenvorlagen in mehreren Währungen und Preisschilder für Kunsthandwerkermärkte, als optionale Erweiterung zum Einmalpreis. Der eigentliche Rechner bleibt kostenlos.",
+ "proTitle": "Sieh, was dir von jedem Verkauf bleibt",
+ "proBody": "Der Preis steht. Trag jetzt ein, was du verkaufst. Die Tabelle berücksichtigt Gebühren, Versand und Rückgaben bei Etsy, eBay und anderen Plattformen und zeigt deinen echten Jahresgewinn. Kostenpflichtige Datei auf Englisch für Excel und Google Sheets.",
+ "proCta": "Verkaufstabelle ansehen",
  "howToTitle": "So kalkulierst du Preise für Handgemachtes",
  "howTo1": "Trag jedes Material mit Packungspreis, Packungsinhalt und dem genauen Verbrauch pro Stück ein.",
  "howTo2": "Ergänze deine Arbeitszeit in Minuten, einen fairen Stundenlohn sowie Gemeinkosten, Verpackung und Versand.",

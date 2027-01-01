@@ -1,5 +1,6 @@
 {
  "appName": "Kalkulator wyceny rękodzieła",
+ "heroStart": "Oblicz cenę",
  "pageTitle": "Kalkulator wyceny rękodzieła i prowizji Etsy (za darmo)",
  "privacy": "Bez rejestracji. Koszty Twoich produktów zostają w tej przeglądarce.",
  "saved": "Zapisano automatycznie na urządzeniu",
@@ -87,8 +88,9 @@
  "donateTitle": "Pomóż utrzymać darmowy kalkulator",
  "donateBody": "Bez konta, miesięcznej subskrypcji i ukrytych opłat. Jeśli dzięki niemu łatwiej Ci wycenić swoje rękodzieło, drobna wpłata pomoże utrzymać go za darmo i bez reklam.",
  "donateTip": "Wesprzyj / napiwek",
- "proTitle": "Pakiet Pro do wyceny – wkrótce",
- "proBody": "Planujemy opcjonalny, jednorazowo płatny dodatek: arkusze kosztów dla partii, szablony dla dostawców w wielu walutach i metki cenowe na targi rękodzieła. Podstawowy kalkulator pozostanie darmowy.",
+ "proTitle": "Sprawdź, ile zostaje z każdej sprzedaży",
+ "proBody": "Cena gotowa. Teraz zapisuj sprzedaż. Arkusz uwzględnia prowizje, wysyłkę i zwroty na Etsy, eBay i innych platformach i pokazuje prawdziwy zysk za cały rok. To płatny plik po angielsku do Excela i Arkuszy Google.",
+ "proCta": "Zobacz arkusz sprzedaży",
  "howToTitle": "Jak wycenić rękodzieło",
  "howTo1": "Wpisz każdy materiał: cenę opakowania, jego wielkość i dokładną ilość zużytą na jedną sztukę.",
  "howTo2": "Dodaj czas pracy w minutach, uczciwą stawkę godzinową oraz koszty stałe, opakowanie i wysyłkę.",

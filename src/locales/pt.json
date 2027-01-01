@@ -1,5 +1,6 @@
 {
  "appName": "Calculadora de preço para artesanato",
+ "heroStart": "Calcular meu preço",
  "pageTitle": "Calculadora de preço para artesanato e Etsy (grátis)",
  "privacy": "Sem cadastro. Os custos dos seus produtos ficam neste navegador.",
  "saved": "Salvo automaticamente neste dispositivo",
@@ -87,8 +88,9 @@
  "donateTitle": "Ajude a manter a calculadora grátis",
  "donateBody": "Sem conta, sem mensalidade e sem bloqueio de recursos pagos. Se ela ajudou você a definir o preço do seu artesanato com confiança, uma pequena gorjeta a mantém grátis e sem anúncios.",
  "donateTip": "Apoiar / Gorjeta",
- "proTitle": "Pacote Pro de precificação: em breve",
- "proBody": "Estão planejados como complemento opcional de pagamento único: planilhas de custo por lote, modelos de fornecedores em várias moedas e etiquetas de preço para feiras de artesanato. A calculadora básica continua grátis.",
+ "proTitle": "Veja quanto sobra de cada venda",
+ "proBody": "O preço está pronto. Agora anote o que vender. A planilha considera taxas, frete e devoluções na Etsy, no eBay e em outras plataformas e mostra seu lucro real no ano. É um arquivo pago, em inglês, para Excel e Google Sheets.",
+ "proCta": "Ver a planilha de vendas",
  "howToTitle": "Como calcular o preço do seu artesanato",
  "howTo1": "Liste cada material com o preço e o tamanho do pacote e a quantidade exata usada em cada peça.",
  "howTo2": "Adicione o tempo de produção em minutos, um valor justo por hora, os custos indiretos, a embalagem e o frete.",

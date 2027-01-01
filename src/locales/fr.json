@@ -1,5 +1,6 @@
 {
  "appName": "Calculateur de prix fait main",
+ "heroStart": "Calculer mon prix",
  "pageTitle": "Calculateur de prix de vente fait main — frais Etsy (gratuit)",
  "privacy": "Sans inscription. Tes coûts restent dans ce navigateur.",
  "saved": "Enregistré automatiquement sur l’appareil",
@@ -87,8 +88,9 @@
  "donateTitle": "Aide à garder ce calculateur gratuit",
  "donateBody": "Sans compte, sans abonnement mensuel, sans contenu payant. S’il t’a aidé à fixer tes prix en toute confiance, un petit pourboire le garde gratuit et sans pub.",
  "donateTip": "Soutenir / Pourboire",
- "proTitle": "Pack prix Pro — bientôt disponible",
- "proBody": "Des fiches de coût par lot, des modèles fournisseurs multidevises et des étiquettes de prix pour marchés artisanaux sont prévus en option, avec un paiement unique. Le calculateur de base reste gratuit.",
+ "proTitle": "Voyez ce qu’il vous reste après chaque vente",
+ "proBody": "Votre prix est fixé. Notez maintenant vos ventes. Ce tableur tient compte des frais, des envois et des retours sur Etsy, eBay et d’autres plateformes, puis affiche votre vrai bénéfice de l’année. Fichier payant, en anglais, pour Excel et Google Sheets.",
+ "proCta": "Voir le suivi des ventes",
  "howToTitle": "Comment fixer le prix de tes créations faites main",
  "howTo1": "Note chaque matière avec le prix du lot, sa taille et la quantité exacte utilisée par pièce.",
  "howTo2": "Ajoute ton temps de fabrication en minutes, un taux horaire juste, puis les frais généraux, l’emballage et l’expédition.",

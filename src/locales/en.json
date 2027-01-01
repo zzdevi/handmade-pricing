@@ -1,5 +1,6 @@
 {
  "appName": "Handmade Pricing Calculator",
+ "heroStart": "Price my item",
  "pageTitle": "Handmade Pricing Calculator — Etsy Price Calculator (Free)",
  "privacy": "No sign-up. Your product costs stay in this browser.",
  "saved": "Autosaved locally",
@@ -87,8 +88,9 @@
  "donateTitle": "Keep this calculator free",
  "donateBody": "No account, no monthly subscription, no paywall. If it helped you price your craft with confidence, a small tip keeps it free and ad-free.",
  "donateTip": "Support / Tip",
- "proTitle": "Pro pricing pack — coming soon",
- "proBody": "Batch costing sheets, multi-currency supplier templates, and craft-fair price tags are planned as an optional one-time add-on. The core calculator stays free.",
+ "proTitle": "Know what you keep after each sale",
+ "proBody": "Your price is set. Now log what sells. This spreadsheet counts fees, shipping and returns on Etsy, eBay and other marketplaces, then shows your real profit for the year. It is a paid file for Excel and Google Sheets.",
+ "proCta": "See the sales tracker",
  "howToTitle": "How to price your handmade items",
  "howTo1": "List every material with its pack price, pack size, and the exact amount used per item.",
  "howTo2": "Add your making time in minutes, your fair hourly wage, plus overhead, packaging, and shipping.",
