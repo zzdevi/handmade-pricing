@@ -1,5 +1,7 @@
 # Handmade Pricing Calculator
 
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
+
 Free handmade pricing calculator and Etsy fee calculator that runs in the browser. No account, no backend — your products stay in `localStorage`.
 
 **[Open the calculator](https://zzdevi.ru/handmade-pricing/)**
